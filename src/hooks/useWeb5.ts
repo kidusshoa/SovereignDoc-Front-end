@@ -54,10 +54,7 @@ export function useWeb5() {
     async function init() {
       try {
         const { Web5 } = await import('@web5/api');
-        const { web5, did } = await Web5.connect({
-          didCreateOptions: { dhtOptions: { publishKey: true } },
-          sync: '5s',
-        });
+        const { web5, did } = await Web5.connect({ sync: '5s' });
 
         await web5.dwn.protocols.configure({ message: { definition: PROTOCOL_DEFINITION } });
 
